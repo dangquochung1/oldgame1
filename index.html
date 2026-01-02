@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Old Game - Contra NES</title>
+    <script src="https://unpkg.com/nostalgist"></script>
+    <style>
+        body {
+            text-align: center;
+            margin-top: 50px;
+            font-family: Arial;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Chơi Contra NES</h1>
+    <button id="btn" style="padding: 15px 30px; font-size: 20px;">Play Game</button>
+
+    <script>
+        document.getElementById("btn").addEventListener("click", async () => {
+            try {
+                const response = await fetch('021-Contra.nes');
+                if (!response.ok) throw new Error('Không tìm thấy file ROM');
+                const blob = await response.blob();
+
+                await Nostalgist.launch({
+                    core: 'fceumm',
+                    rom: {
+                        fileName: '021-Contra.nes',
+                        fileContent: blob
+                    }
+                });
+            } catch (error) {
+                alert('Lỗi load game: ' + error.message);
+            }
+        });
+    </script>
+</body>
+
+</html>
